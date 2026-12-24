@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0d1534">
+<title>J.A.R.V.I.S</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0d1534;color:#fff;font-family:"Open Sans",-apple-system,system-ui,sans-serif}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:700px;margin:0 auto;padding-top:env(safe-area-inset-top)}
+header{position:relative;text-align:center;padding-top:22px;flex:none}
+#logo{display:block;width:80%;margin:0 auto}
+#gear{position:absolute;right:0;top:0;width:14%;height:66px;background:#02030a;border:0;cursor:pointer}
+#ora{font-size:30px;font-weight:700;margin-top:6px}
+#saluto{font-size:17px;padding:0 12px}
+#chat{flex:1;overflow-y:auto;padding:16px 12px;display:flex;flex-direction:column;gap:12px}
+.m{max-width:88%;line-height:1.45;font-size:16px;white-space:pre-wrap;overflow-wrap:break-word}
+.io{align-self:flex-end;background:#2b2f55;border-radius:14px;padding:9px 13px}
+.j{align-self:flex-start}
+.j img{display:block;max-width:100%;max-height:260px;border-radius:10px;margin-top:10px;border:1px solid #4be8f0}
+.j a{display:block;color:#7fdfe8;font-size:12px;margin-top:4px}
+form{flex:none;padding:0 0 calc(12px + env(safe-area-inset-bottom))}
+#testo{width:100%;background:#2b2f55;border:0;border-radius:6px;color:#fff;font:inherit;font-size:17px;padding:24px 14px;outline:none}
+#testo::placeholder{color:#fff}
+dialog{margin:auto;width:92%;max-width:440px;max-height:90vh;overflow:auto;background:#111a3d;color:#fff;border:1px solid #4be8f0;border-radius:14px;padding:18px}
+dialog::backdrop{background:#000b}
+h2{font-size:19px}h3{font-size:15px;color:#4be8f0;margin-top:18px}
+label{display:block;font-size:13px;margin-top:10px}
+input.c,select{width:100%;margin-top:4px;padding:10px;font-size:16px;background:#2b2f55;color:#fff;border:0;border-radius:6px}
+button.b{width:100%;margin-top:10px;padding:12px;font-size:15px;border:0;border-radius:8px;background:#4be8f0;color:#06102b;font-weight:700}
+button.s{background:#2b2f55;color:#fff}
+ol{font-size:13px;line-height:1.6;padding-left:18px;margin-top:8px}
+p.n{font-size:12px;opacity:.8;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+<svg id="logo" viewBox="0 0 460 76" aria-label="J.A.R.V.I.S">
+<defs>
+<path id="l" fill="none" stroke-width="2.4" d="
+M14 4H56M14 4V16H34V46H20V40H6V60H48V4
+M58 62h8v6h-8z
+M82 68V20L96 4h20l14 16V68H116V52H96V68Z M96 38V24l5-7h10l5 7v14Z
+M138 62h8v6h-8z
+M160 68V4h36l12 12v16l-10 8 12 28h-16l-10-24h-10v24Z M174 30V17h17v13Z
+M218 62h8v6h-8z
+M236 4h15l12 44 12-44h15l-18 64h-18Z
+M298 62h8v6h-8z
+M318 4h14v64h-14Z
+M342 62h8v6h-8z
+M412 6H374l-12 12v14l10 10h22v12h-32v14h36l12-12V44l-12-12h-22V20h36Z
+M430 62h8v6h-8z"/>
+</defs>
+<use href="#l" stroke="#e33cf0" x="-3" y="3"/>
+<use href="#l" stroke="#5ff4f4" x="3" y="0"/>
+</svg>
+<button id="gear" aria-label="Impostazioni"></button>
+<div id="ora"></div>
+<div id="saluto"></div>
+</header>
+<main id="chat"></main>
+<form id="f"><input id="testo" placeholder="scrivi cio che pensi..." autocomplete="off" enterkeyhint="send"></form>
+</div>
+
+<dialog id="imp">
+<h2>Impostazioni</h2>
+<h3>Cervello: Gemini</h3>
+<label>Chiave API Gemini<input class="c" id="gk" type="password" placeholder="da aistudio.google.com"></label>
+<label>Modello<input class="c" id="gm"></label>
+<h3>Voce: ElevenLabs</h3>
+<label>Chiave API ElevenLabs<input class="c" id="ek" type="password" placeholder="da elevenlabs.io"></label>
+<label>ID della voce<input class="c" id="ev"></label>
+<label>Voce attiva<select id="von"><option value="si">Sì</option><option value="no">No</option></select></label>
+<h3>Immagini da Wikipedia</h3>
+<label>Massimo al giorno<input class="c" id="mx" type="number" min="0" max="100"></label>
+<button class="b" id="salva">Salva</button>
+<button class="b s" id="prova">Prova voce</button>
+<p class="n" id="stato"></p>
+<h3>Metterlo su GitHub</h3>
+<ol>
+<li>Su github.com apra il repository JARVIS (o ne crei uno pubblico).</li>
+<li>Add file → Upload files.</li>
+<li>Carichi <b>index.html</b> e prema Commit changes.</li>
+<li>Settings → Pages → Deploy from a branch → main → Save.</li>
+<li>Apra il link e inserisca qui le chiavi.</li>
+</ol>
+<p class="n">Le chiavi restano solo in questo browser. Non le scriva mai nel file che carica su GitHub.</p>
+<button class="b s" id="canc">Cancella chat</button>
+<button class="b s" id="chiudi">Chiudi</button>
+</dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const leggi=(k,d)=>{try{const v=localStorage.getItem('jv_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}};
+const scrivi=(k,v)=>{try{localStorage.setItem('jv_'+k,JSON.stringify(v))}catch(e){}};
+const cfg=Object.assign({gk:'',gm:'gemini-flash-latest',ek:'',ev:'onwK4e9ZLuTAKqWW03F9',von:'si',mx:10},leggi('cfg',{}));
+let storia=leggi('storia',[]), occupato=false;
+const audio=new Audio();
+
+function orologio(){
+  const d=new Date(),h=d.getHours();
+  $('ora').textContent=d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+  $('saluto').textContent=(h>=5&&h<18?'buongiorno':'buonasera')+' signore, cosa devo fare per lei oggi?';
+}
+orologio();setInterval(orologio,1000);
+
+function bolla(t,chi){
+  const e=document.createElement('div');e.className='m '+chi;e.textContent=t;
+  $('chat').appendChild(e);$('chat').scrollTop=1e9;return e;
+}
+storia.forEach(m=>bolla(m.parts[0].text,m.role==='user'?'io':'j'));
+
+function apri(){
+  for(const k in cfg)$(k).value=cfg[k];
+  $('stato').textContent='';$('imp').showModal();
+}
+function salva(){
+  for(const k in cfg)cfg[k]=$(k).value.trim();
+  cfg.mx=Math.max(0,parseInt(cfg.mx)||0);
+  scrivi('cfg',cfg);
+}
+$('gear').onclick=apri;
+$('salva').onclick=()=>{salva();$('stato').textContent='Salvato, signore.'};
+$('chiudi').onclick=()=>$('imp').close();
+$('canc').onclick=()=>{storia=[];scrivi('storia',storia);$('chat').textContent='';$('imp').close()};
+$('prova').onclick=async()=>{salva();sblocca();$('stato').textContent='Provo...';
+  const err=await parla('Sistemi operativi, signore.');$('stato').textContent=err||'Voce funzionante.'};
+
+// iPhone: l'audio va sbloccato con un tocco
+function sblocca(){
+  if(audio.dataset.ok)return;
+  audio.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+  audio.play().then(()=>audio.dataset.ok=1).catch(()=>{});
+}
+
+async function parla(testo){
+  if(cfg.von==='no')return 'La voce è disattivata.';
+  if(!cfg.ek)return 'Manca la chiave ElevenLabs.';
+  try{
+    const r=await fetch('https://api.elevenlabs.io/v1/text-to-speech/'+encodeURIComponent(cfg.ev),{
+      method:'POST',headers:{'xi-api-key':cfg.ek,'Content-Type':'application/json'},
+      body:JSON.stringify({text:testo.slice(0,600),model_id:'eleven_flash_v2_5'})});
+    if(!r.ok){
+      const j=await r.json().catch(()=>({}));
+      return 'ElevenLabs: '+(j.detail?.message||'errore '+r.status);
+    }
+    URL.revokeObjectURL(audio.src);
+    audio.src=URL.createObjectURL(await r.blob());
+    await audio.play();return '';
+  }catch(e){return 'Non riesco a riprodurre la voce.'}
+}
+
+async function immagine(cerca,el){
+  const oggi=new Date().toDateString();
+  let c=leggi('img',{g:oggi,n:0});if(c.g!==oggi)c={g:oggi,n:0};
+  if(c.n>=cfg.mx)return;
+  try{
+    const u='https://it.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&prop=pageimages|info&inprop=url&pithumbsize=600&gsrsearch='+encodeURIComponent(cerca);
+    const p=Object.values((await (await fetch(u)).json()).query?.pages||{})[0];
+    if(!p?.thumbnail)return;
+    const i=new Image();i.src=p.thumbnail.source;i.alt=p.title;i.onload=()=>$('chat').scrollTop=1e9;
+    const a=document.createElement('a');a.href=p.fullurl;a.target='_blank';a.textContent='Wikipedia: '+p.title;
+    el.append(i,a);scrivi('img',{g:oggi,n:c.n+1});
+  }catch(e){}
+}
+
+async function chiedi(){
+  const sistema='Sei J.A.R.V.I.S., assistente personale. Rispondi in italiano, chiamando l\'utente "signore", con cortesia da maggiordomo britannico, ironia asciutta e risposte brevi. Non usare markdown. Ora e data: '+new Date().toLocaleString('it-IT')+
+  '. Se un\'immagine aiuta (luogo, persona famosa, animale, oggetto), aggiungi in fondo [IMG: titolo della voce di Wikipedia].';
+  const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(cfg.gm)+':generateContent',{
+    method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':cfg.gk},
+    body:JSON.stringify({systemInstruction:{parts:[{text:sistema}]},contents:storia.slice(-20)})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(r.status===429?'Limite gratuito di Gemini raggiunto, riprovi più tardi.':(j.error?.message||'errore '+r.status));
+  const t=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('').trim();
+  if(!t)throw new Error('Risposta vuota, riprovi.');
+  return t;
+}
+
+$('f').onsubmit=async e=>{
+  e.preventDefault();
+  const t=$('testo').value.trim();if(!t||occupato)return;
+  if(!cfg.gk){apri();$('stato').textContent='Prima mi serve la chiave Gemini, signore.';return}
+  sblocca();occupato=true;$('testo').value='';
+  bolla(t,'io');storia.push({role:'user',parts:[{text:t}]});
+  const el=bolla('...','j');
+  try{
+    const grezzo=await chiedi();
+    const m=grezzo.match(/\[IMG:\s*([^\]]+)\]/i);
+    const risposta=grezzo.replace(/\[IMG:[^\]]*\]/gi,'').trim();
+    el.textContent=risposta;
+    storia.push({role:'model',parts:[{text:risposta}]});
+    storia=storia.slice(-40);scrivi('storia',storia);
+    if(m)immagine(m[1].trim(),el);
+    const err=await parla(risposta);
+    if(err&&cfg.ek&&cfg.von!=='no')bolla(err,'j');
+  }catch(x){storia.pop();el.textContent='Mi dispiace signore: '+x.message;$('testo').value=t}
+  occupato=false;$('chat').scrollTop=1e9;
+};
+</script>
+</body>
+</html>
